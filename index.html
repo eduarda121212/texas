@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Far West Tours</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel&family=Rye&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <style>
+        body {
+            font-family: 'Rye', cursive;
+            background-color: #F5DEB3;
+            color: #2F1B14;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background: linear-gradient(135deg, #8B4513 0%, #D2691E 50%, #CD853F 100%);
+            padding: 20px;
+            text-align: center;
+            color: #FFD700;
+            font-size: 2.5em;
+            font-family: 'Cinzel', serif;
+        }
+        .cards {
+            display: flex;
+            justify-content: space-around;
+            padding: 20px;
+        }
+        .card {
+            background-color: #F5DEB3;
+            border: 2px solid #8B4513;
+            border-radius: 10px;
+            padding: 15px;
+            width: 18%;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .card:hover {
+            transform: scale(1.05);
+        }
+        #map {
+            height: 400px;
+            margin: 20px;
+        }
+        footer {
+            text-align: center;
+            padding: 10px;
+            background-color: #DEB887;
+            color: #654321;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    Far West Tours
+</header>
+
+<div class="cards">
+    <div class="card" onclick="focusMap(30.2672, -97.7431)">Austin</div>
+    <div class="card" onclick="focusMap(29.4241, -98.4936)">San Antonio</div>
+    <div class="card" onclick="focusMap(32.7767, -96.7970)">Dallas</div>
+    <div class="card" onclick="focusMap(29.7604, -95.3698)">Houston</div>
+    <div class="card" onclick="focusMap(35.2220, -101.8313)">Amarillo</div>
+</div>
+
+<div id="map"></div>
+
+<footer>
+    
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+    var map = L.map('map').setView([31.9686, -99.9018], 6); // Central do Texas
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+    }).addTo(map);
+
+    function focusMap(lat, lng) {
+        map.setView([lat, lng], 10);
+    }
+</script>
+
+</body>
+</html>
